@@ -1,0 +1,297 @@
+/* ─── Login Shell ─────────────────────────────────── */
+.login-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 480px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ─── Left Panel — Visual ────────────────────────── */
+.login-visual {
+  position: relative;
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Mesh gradient backdrop */
+.login-visual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 30% 40%, rgba(13, 148, 136, 0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 70% 70%, rgba(34, 201, 160, 0.04) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 60% 20%, rgba(91, 141, 217, 0.03) 0%, transparent 60%);
+}
+
+/* Diagonal grid lines */
+.login-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 39px,
+      var(--border-subtle) 39px,
+      var(--border-subtle) 40px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 39px,
+      var(--border-subtle) 39px,
+      var(--border-subtle) 40px
+    );
+  opacity: 0.3;
+}
+
+.login-visual-content {
+  position: relative;
+  z-index: 1;
+  padding: var(--space-16);
+  max-width: 520px;
+}
+
+.login-display-title {
+  font-family: var(--font-ui);
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--text-primary);
+  letter-spacing: -0.03em;
+  margin-bottom: var(--space-8);
+}
+
+.login-display-title em {
+  font-style: italic;
+  color: var(--primary);
+}
+
+.login-stats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  margin-top: var(--space-10);
+}
+
+.login-stat {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  border-left: 2px solid var(--border-default);
+  padding-left: var(--space-4);
+  transition: border-color var(--dur-base) var(--ease-out);
+}
+
+.login-stat:hover {
+  border-left-color: var(--primary);
+}
+
+.login-stat-value {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  letter-spacing: -0.03em;
+}
+
+.login-stat-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ─── Right Panel — Form ─────────────────────────── */
+.login-form-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--space-12) var(--space-10);
+  background: var(--bg-base);
+  position: relative;
+}
+
+.login-form-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(180deg,
+    transparent 0%,
+    var(--primary-dark) 30%,
+    var(--primary) 50%,
+    var(--primary-dark) 70%,
+    transparent 100%
+  );
+  opacity: 0.25;
+}
+
+/* Corner mark */
+.login-corner-mark {
+  position: absolute;
+  top: var(--space-8);
+  right: var(--space-8);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.login-form-inner {
+  max-width: 340px;
+}
+
+.login-form-brand {
+  font-family: var(--font-ui);
+  font-size: 1.1rem;
+  color: var(--primary);
+  letter-spacing: 0.04em;
+  margin-bottom: var(--space-8);
+  font-weight: 500;
+}
+
+.login-form-heading {
+  font-family: var(--font-ui);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.15;
+  margin-bottom: var(--space-2);
+}
+
+.login-form-sub {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-10);
+  line-height: 1.6;
+}
+
+/* ─── Google Button ───────────────────────────────── */
+.btn-google {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-4) var(--space-5);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    background var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-google::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 40%, rgba(13, 148, 136, 0.04) 100%);
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.btn-google:hover {
+  border-color: var(--primary-dark);
+  background: var(--bg-raised);
+  box-shadow: var(--shadow-primary);
+  transform: translateY(-1px);
+}
+
+.btn-google:hover::before {
+  opacity: 1;
+}
+
+.btn-google:active {
+  transform: translateY(0);
+}
+
+.btn-google-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.btn-google-text {
+  flex: 1;
+}
+
+.btn-google-arrow {
+  color: var(--text-muted);
+  transition: transform var(--dur-fast) var(--ease-out), color var(--dur-fast);
+}
+
+.btn-google:hover .btn-google-arrow {
+  transform: translateX(3px);
+  color: var(--primary);
+}
+
+/* Divider */
+.login-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin: var(--space-6) 0;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.login-divider::before,
+.login-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border-subtle);
+}
+
+.login-notice {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-top: var(--space-6);
+}
+
+.login-notice a {
+  color: var(--primary-dark);
+  text-decoration: none;
+}
+
+.login-notice a:hover {
+  color: var(--primary);
+}
+
+/* ─── Responsive ─────────────────────────────────── */
+@media (max-width: 900px) {
+  .login-shell {
+    grid-template-columns: 1fr;
+  }
+  .login-visual {
+    display: none;
+  }
+  .login-form-panel {
+    min-height: 100vh;
+    align-items: center;
+  }
+}

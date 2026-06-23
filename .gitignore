@@ -1,0 +1,30 @@
+# Build outputs
+**/bin/
+**/obj/
+**/dist/
+**/node_modules/
+
+# Local configuration and secrets
+**/appsettings.Production.json
+**/appsettings.Local.json
+**/.env
+**/.env.*
+!**/.env.example
+*.local
+
+# Runtime and tool artifacts
+.codex-run/
+.playwright-mcp/
+.claude/settings.local.json
+logs/
+*.log
+
+# IDE and OS files
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+.DS_Store
+Thumbs.db
+

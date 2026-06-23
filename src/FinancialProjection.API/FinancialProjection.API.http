@@ -1,0 +1,6 @@
+@FinancialProjection.API_HostAddress = http://localhost:5208
+
+GET {{FinancialProjection.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

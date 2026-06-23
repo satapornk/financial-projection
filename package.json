@@ -1,0 +1,8 @@
+{
+  "name": "financial-projection",
+  "private": true,
+  "scripts": {
+    "dev": "npm run dev --prefix src/FinancialProjection.Web",
+    "backend": "dotnet run --project src/FinancialProjection.API --launch-profile https"
+  }
+}
